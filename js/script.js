@@ -18,7 +18,6 @@ if (typeof AOS !== "undefined") {
   });
 }
 
-
 // Sticky Header + Back to Top
 window.addEventListener("scroll", function () {
   const header = document.getElementById("header");
@@ -42,21 +41,26 @@ window.addEventListener("scroll", function () {
 });
 
 // Mobile Menu
-const mobileMenu = document.getElementById("mobileMenu");
-const mainMenu = document.getElementById("mainMenu");
-const menuOverlay = document.getElementById("menuOverlay");
+const mobileMenu = document.getElementById("mobileMenu"),
+      mainMenu = document.getElementById("mainMenu"),
+      menuOverlay = document.getElementById("menuOverlay"),
+      header = document.getElementById("header");
 
-if (mobileMenu && mainMenu && menuOverlay) {
-  mobileMenu.addEventListener("click", function () {
-    mainMenu.classList.toggle("active");
-    menuOverlay.classList.toggle("active");
-  });
+// Mobile menu
+mobileMenu.onclick = () => {
+  mainMenu.classList.toggle("active");
+  menuOverlay.classList.toggle("active");
+};
 
-  menuOverlay.addEventListener("click", function () {
-    mainMenu.classList.remove("active");
-    menuOverlay.classList.remove("active");
-  });
-}
+// Close menu
+menuOverlay.onclick = () => {
+  mainMenu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+};
+
+// Sticky header
+window.onscroll = () =>
+  header.classList.toggle("sticky", window.scrollY > 100);
 
 // Close menu on link click
 document.querySelectorAll(".main-menu a").forEach((link) => {
@@ -98,7 +102,7 @@ window.addEventListener("scroll", function () {
     const sectionId = section.getAttribute("id");
 
     const link = document.querySelector(
-      '.main-menu a[href="#' + sectionId + '"]'
+      '.main-menu a[href="#' + sectionId + '"]',
     );
 
     if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
